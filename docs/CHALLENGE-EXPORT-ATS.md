@@ -117,4 +117,4 @@ Répondre **oui / non / plus tard** avant `statut: approuvé` sur le NEXT.
 ## Liens
 
 - Incrément : `lowtech-dev-method/prompts/NEXT.md` — `P-resugo-ats-export-01` (**archivé** 2026-11-02).
-- Écosystème CV : [`lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md`](../../lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md).
+- Écosystème CV : `lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md` (retiré le 2026-11-26).
