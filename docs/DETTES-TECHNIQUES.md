@@ -123,6 +123,11 @@ et `links/links-resources` ont été remontés dans Higo (options de site
 - [ ] `layouts/_shortcodes/ressources-recentes.html` : liste des dernières
   ressources (paramètres `n`, `pole`), appelée sur l'accueil des ressources et
   deux hubs. Usage légitime : liste dynamique insérée à un endroit précis.
+  Rendu : liste condensée `<ul class="resources-recentes">` (une ligne par
+  entrée, sans résumé), distincte des entrées `post-entry` de Higo. Le titre
+  qui sépare « Derniers ajouts » de la liste par pôle est dans le contenu
+  (`content/resources/_index.md`, « Par pôle »), car Higo masque son propre
+  titre « Sections » quand il n'y a qu'une liste.
 
 Les autres layouts locaux (hubs Lowtus et parutions, `jobs/`, `lowdit/page-date`,
 `lowtus/*`, `_markup/render-passthrough`, shortcodes, `expertises`, `competition`, etc.)
