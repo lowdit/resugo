@@ -7,7 +7,7 @@
 
 ## Contexte
 
-**Resugo** sert des CV **en ligne** (vue Minigo `cv-vitrine`), une **galerie de profils** et des **exports print** HTML/PDF éditoriaux. La charte premium dit explicitement que la vitrine **ne simule pas un ATS** ([`lowdit-brand/brand/VUES-PREMIUM.md`](../../lowdit-brand/brand/VUES-PREMIUM.md) — vue `cv-vitrine`).
+**Resugo** sert des CV **en ligne** (vue Minigo `cv-vitrine`), une **galerie de profils** et des **exports print** HTML/PDF éditoriaux. La charte premium dit explicitement que la vitrine **ne simule pas un ATS** ([`lowdit-kit/docs/MODELES.md`](../../lowdit-kit/docs/MODELES.md) — vue `cv-vitrine`).
 
 Les candidats uploadent souvent un **fichier** dans un ATS (Workday, Taleo, Lever, etc.). Ces outils extraient du **texte linéaire** ; les PDF « design » (colonnes, grilles, pills) sont mal ou partiellement lus.
 
