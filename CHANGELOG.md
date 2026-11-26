@@ -9,6 +9,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible
+  `.lowdit--model-<feuille>` (posée par le kit) au lieu de `.lowdit--view-<feuille>`.
+  Où : CSS d'un site qui ciblait `.lowdit--view-*`. Migrer : renommer à l'identique.
 - **Retiré : `content/`** (`_index.md`). Hugo monte le contenu d'un
   thème chez chaque site qui l'importe : ces pages arrivaient chez tous les
   consommateurs.
