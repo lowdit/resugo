@@ -1,9 +1,9 @@
 /* Vue cv-vitrine — Resugo : recrutement, retenue, profils lisibles */
-.lowdit--view-cv-vitrine {
+.lowdit--model-cv-vitrine {
   --lowdit-main-max: var(--lowdit-content-full);
 }
 
-.lowdit--view-cv-vitrine .lowdit-page-bg {
+.lowdit--model-cv-vitrine .lowdit-page-bg {
   background: linear-gradient(
     135deg,
     var(--lowdit-color-surface) 0%,
@@ -11,71 +11,71 @@
   );
 }
 
-.lowdit--view-cv-vitrine .lowdit-page-bg::before {
+.lowdit--model-cv-vitrine .lowdit-page-bg::before {
   background: color-mix(in srgb, var(--lowdit-accent-sligo) 22%, transparent);
   opacity: 0.1;
 }
 
-.lowdit--view-cv-vitrine .lowdit-page-bg::after {
+.lowdit--model-cv-vitrine .lowdit-page-bg::after {
   display: none;
 }
 
-.lowdit--view-cv-vitrine .lowdit-header {
+.lowdit--model-cv-vitrine .lowdit-header {
   background: transparent;
   border-bottom: 1px solid var(--lowdit-color-line);
 }
 
-.lowdit--view-cv-vitrine .lowdit-main {
+.lowdit--model-cv-vitrine .lowdit-main {
   max-width: var(--lowdit-content-full);
 }
 
-.lowdit--view-cv-vitrine .lowdit-hero {
+.lowdit--model-cv-vitrine .lowdit-hero {
   text-align: center;
   border: none;
   padding: var(--lowdit-space-8) var(--lowdit-space-4) var(--lowdit-space-5);
 }
 
-.lowdit--view-cv-vitrine .lowdit-hero h1,
-.lowdit--view-cv-vitrine .lowdit-hero__lead,
-.lowdit--view-cv-vitrine .lowdit-hero__intro {
+.lowdit--model-cv-vitrine .lowdit-hero h1,
+.lowdit--model-cv-vitrine .lowdit-hero__lead,
+.lowdit--model-cv-vitrine .lowdit-hero__intro {
   margin-inline: auto;
 }
 
-.lowdit--view-cv-vitrine .lowdit-hero h1 {
+.lowdit--model-cv-vitrine .lowdit-hero h1 {
   font-size: var(--lowdit-font-size-hero);
   max-width: 24ch;
   letter-spacing: -0.02em;
 }
 
-.lowdit--view-cv-vitrine .lowdit-hero__eyebrow {
+.lowdit--model-cv-vitrine .lowdit-hero__eyebrow {
   color: var(--lowdit-accent-sligo);
 }
 
-.lowdit--view-cv-vitrine .catalog-grid {
+.lowdit--model-cv-vitrine .catalog-grid {
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--lowdit-grid-gap-lg);
 }
 
-.lowdit--view-cv-vitrine .catalog-card {
+.lowdit--model-cv-vitrine .catalog-card {
   border-radius: var(--lowdit-radius-md);
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line);
   transition: var(--lowdit-transition-hover);
 }
 
-.lowdit--view-cv-vitrine .catalog-card:hover {
+.lowdit--model-cv-vitrine .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
   border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 30%, var(--lowdit-color-line));
 }
 
-.lowdit--view-cv-vitrine .catalog-card__visual {
+.lowdit--model-cv-vitrine .catalog-card__visual {
   aspect-ratio: 3 / 2;
 }
 
 /* Règles de la vue, sorties des feuilles communes du kit (2026-11-25).
    `body.` : la feuille de vue se charge avant charte-premium.css, dont
    `.lowdit-hero:not(.lowdit-hero--bare)` a la même spécificité. */
-body.lowdit--view-cv-vitrine .lowdit-hero {
+body.lowdit--model-cv-vitrine .lowdit-hero {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -83,7 +83,7 @@ body.lowdit--view-cv-vitrine .lowdit-hero {
   padding-right: 0;
 }
 
-body.lowdit--view-cv-vitrine .lowdit-hero::before {
+body.lowdit--model-cv-vitrine .lowdit-hero::before {
   display: none;
 }
 

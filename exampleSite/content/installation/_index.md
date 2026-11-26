@@ -27,8 +27,7 @@ hugo server
 theme = ["minigo", "resugo"]
 
 [params.lowdit]
-  siteProfile = "cv"
-  view = "cv-vitrine"
+  model = "cv"
 ```
 
 Puis `hugo server` : vos profils se construisent depuis `content/resume/`.
