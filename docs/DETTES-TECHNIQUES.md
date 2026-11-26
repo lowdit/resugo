@@ -117,6 +117,13 @@ et `links/links-resources` ont été remontés dans Higo (options de site
 - [ ] `layouts/interview-prep/single.html` (Resugo) : classes `markdown` au lieu
   de `wrapper`/`doc-body`. À trancher dans Resugo, puis supprimer.
 
+- [ ] `layouts/resources/list.json` : catalogue machine des ressources
+  (`/resources/catalog/index.json`), propre au site. À reprendre dans Higo si
+  un second site publie un corpus de ressources.
+- [ ] `layouts/_shortcodes/ressources-recentes.html` : liste des dernières
+  ressources (paramètres `n`, `pole`), appelée sur l'accueil des ressources et
+  deux hubs. Usage légitime : liste dynamique insérée à un endroit précis.
+
 Les autres layouts locaux (hubs Lowtus et parutions, `jobs/`, `lowdit/page-date`,
 `lowtus/*`, `_markup/render-passthrough`, shortcodes, `expertises`, `competition`, etc.)
 n'ont pas d'équivalent dans un thème : contenu ou paramétrage propre au site.

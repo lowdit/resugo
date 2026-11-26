@@ -1,7 +1,5 @@
 /* Vue cv-vitrine — Resugo : recrutement, retenue, profils lisibles */
 .lowdit--view-cv-vitrine {
-  --view-accent: var(--lowdit-accent-sligo);
-  --view-surface-page: var(--lowdit-color-background);
   --lowdit-main-max: var(--lowdit-content-full);
 }
 
@@ -24,7 +22,7 @@
 
 .lowdit--view-cv-vitrine .lowdit-header {
   background: transparent;
-  border-bottom: 1px solid var(--lowdit-border-subtle);
+  border-bottom: 1px solid var(--lowdit-color-line);
 }
 
 .lowdit--view-cv-vitrine .lowdit-main {
@@ -61,13 +59,13 @@
 .lowdit--view-cv-vitrine .catalog-card {
   border-radius: var(--lowdit-radius-md);
   background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   transition: var(--lowdit-transition-hover);
 }
 
 .lowdit--view-cv-vitrine .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
-  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 30%, var(--lowdit-border-subtle));
+  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 30%, var(--lowdit-color-line));
 }
 
 .lowdit--view-cv-vitrine .catalog-card__visual {
@@ -89,6 +87,3 @@ body.lowdit--view-cv-vitrine .lowdit-hero::before {
   display: none;
 }
 
-.lowdit--view-cv-vitrine {
-  --lowdit-charte-accent: var(--lowdit-color-accent);
-}
