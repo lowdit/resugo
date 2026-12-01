@@ -23,10 +23,8 @@
   permalinkable = true
   isHTML = true
 
-# Modèle servi par resugo : accueil CV et feuille vitrine.
-[params.lowdit.models.cv]
-  home = "home/cv.html"
-  sheet = "cv-vitrine"
+# Modèle servi par resugo (accueil CV, feuille vitrine) :
+# data/lowdit/modules/resugo.yaml.
 
 # Favicons resugo par défaut (un site les remplace par les siens).
 [params.lowdit]
