@@ -118,7 +118,7 @@ et `links/links-resources` ont été remontés dans Higo (options de site
   de `wrapper`/`doc-body`. À trancher dans Resugo, puis supprimer.
 
 - [ ] `layouts/resources/list.json` : catalogue machine des ressources
-  (`/resources/catalog/index.json`), propre au site. À reprendre dans Higo si
+  (`/resources/index.json` ; ex-`/resources/catalog/index.json`), propre au site. À reprendre dans Higo si
   un second site publie un corpus de ressources.
 - [ ] `layouts/_shortcodes/ressources-recentes.html` : liste des dernières
   ressources (paramètres `n`, `pole`), appelée sur l'accueil des ressources et
