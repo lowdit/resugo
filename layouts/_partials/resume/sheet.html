@@ -68,7 +68,12 @@
           {{- $lead = $lead | append . }}
         {{- end }}
       {{- end }}
-      {{- $sections = $lead | append $experiences | append $focusBlocks | append $formation }}
+      {{- /* Concaténation par boucle : `append` d'une liste vide ajoute un élément nul sur Hugo ≤ 0.163. */ -}}
+      {{- $ordered := slice }}
+      {{- range slice $lead $experiences $focusBlocks $formation }}
+        {{- range . }}{{ $ordered = $ordered | append . }}{{ end }}
+      {{- end }}
+      {{- $sections = $ordered }}
     {{- end }}
     {{- range $sections }}
     {{ $sectionName := .name | lower }}
