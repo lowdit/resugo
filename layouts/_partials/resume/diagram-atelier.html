@@ -1,0 +1,50 @@
+{{- /* Diagramme « atelier » (type: atelier) : repères chiffrés, puis frise de cinq temps illustrés au trait.
+       Données : reperes[{valeur, libelle}], titre, promesse[], etapes[{titre, icone, lignes[]}], boucle, eviter[], legende.
+       Icônes disponibles : loupe, compas, ciseaux, aiguille, sablier. Dessins SVG intégrés, décoratifs (aria-hidden),
+       aucun fichier chargé ; le sens est porté par le texte. Styles : resume/design-atelier.html. */ -}}
+{{- $d := .data -}}
+{{- if $d -}}
+{{- $icons := dict
+  "loupe" `<circle cx="20" cy="20" r="11"/><path d="M14.5 16.5a7 7 0 0 1 4.5-4"/><path d="M28.2 28.2 39.5 39.5" stroke-width="3.2"/>`
+  "compas" `<circle cx="24" cy="9" r="2.6"/><path d="M24 3.5v2.9"/><path d="M22.8 11.4 13 41"/><path d="M25.2 11.4 35 41"/><path d="M15.5 32.5c5.5 2.6 11.5 2.6 17 0" stroke-dasharray="1.6 2.2"/>`
+  "ciseaux" `<ellipse cx="14.5" cy="37" rx="5.2" ry="4.6"/><ellipse cx="33.5" cy="37" rx="5.2" ry="4.6"/><path d="M17.6 33.2 32.5 5.5"/><path d="M30.4 33.2 15.5 5.5"/><circle cx="24" cy="21.3" r="1.2"/>`
+  "aiguille" `<path d="M9 41.5 32.6 11.8"/><ellipse cx="35" cy="8.8" rx="1.3" ry="3.4" transform="rotate(39 35 8.8)"/><path d="M35.6 9.6c7 4 6.2 14-3.6 17.5S15 33 19.5 42.5"/>`
+  "sablier" `<path d="M11.5 5.5h25M11.5 42.5h25"/><path d="M15 5.5c0 10 7.5 14.5 7.5 18.5S15 32.5 15 42.5"/><path d="M33 5.5c0 10-7.5 14.5-7.5 18.5S33 32.5 33 42.5"/><path d="M24 24.5v10"/><path d="M18 41.5c2-4 4-6 6-6s4 2 6 6z" fill="currentColor" fill-opacity=".22" stroke="none"/>`
+-}}
+<figure class="resume-diagram-atelier">
+  {{- with $d.reperes }}
+  <ul class="resume-diagram-atelier__reperes">
+    {{- range . }}
+    <li><strong>{{ .valeur }}</strong> <span>{{ .libelle }}</span></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+
+  {{- with $d.titre }}<figcaption class="resume-diagram-atelier__title">{{ . }}</figcaption>{{ end }}
+  {{- with $d.promesse }}
+  <p class="resume-diagram-atelier__promesse">{{ delimit . " · " }}</p>
+  {{- end }}
+
+  <ol class="resume-diagram-atelier__etapes">
+    {{- range $d.etapes }}
+    <li class="resume-diagram-atelier__etape">
+      {{- with index $icons (.icone | default "") }}
+      <svg class="resume-diagram-atelier__icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">{{ . | safeHTML }}</svg>
+      {{- end }}
+      <span class="resume-diagram-atelier__verbe">{{ .titre }}</span>
+      {{- with .lignes }}
+      <ul>
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+  {{- with $d.boucle }}<p class="resume-diagram-atelier__boucle">{{ . }}</p>{{ end }}
+
+  {{- with $d.eviter }}
+  <p class="resume-diagram-atelier__eviter"><span>{{ $d.eviterLabel | default (i18n "resume-avoid") }}</span> {{ delimit . " · " }}</p>
+  {{- end }}
+  {{- with $d.legende }}<p class="resume-diagram-atelier__legende">{{ . }}</p>{{ end }}
+</figure>
+{{- end -}}

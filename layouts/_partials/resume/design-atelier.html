@@ -1,0 +1,800 @@
+{{- /* Variante de design « atelier » (resume.design: atelier). Opt-in : sans ce paramètre, rien n'est émis.
+   Intention : une page de Maison, sobre. Le papier domine, une seule couleur d'accent, le vide sépare.
+   Règles (cycle design Lowdit : testable, datée, opposable) — 2026-12-02, à relire avant 2027-03-02 :
+   - aucun aplat de couleur ni cadre : seuls des filets fins (trait) et le blanc séparent les blocs ;
+   - accent velours (paramètre resume.accent) réservé au nom, aux titres, aux dates et aux dessins ;
+   - champagne = filets et ornements uniquement, jamais en texte ; les étiquettes sont en bronze (≥ 4,5:1 sur blanc) ;
+   - deux familles : serif système (texte, titres), sans-serif neutre (étiquettes en petites capitales) ;
+   - dates dans une colonne de marge, en chiffres elzéviriens ;
+   - illustrations : dessins au trait, SVG intégrés, décoratifs (aria-hidden) — le texte porte le sens ;
+   - texte réel, ordre de lecture inchangé ; aucune police ni image à charger. */ -}}
+<style>
+  .resume-sheet--atelier,
+  .resume-motivation {
+    --atelier-ink: #1a1814;
+    --atelier-muted: #57514a;
+    --atelier-paper: #fbf8f3;
+    --atelier-bg: var(--atelier-paper);
+    --atelier-line: #e0d7c8;
+    --atelier-champagne: #c4a46b;
+    --atelier-bronze: #7d6233;
+    --atelier-velvet: var(--resume-accent, #1b2a41);
+    --atelier-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --atelier-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  @media screen {
+    html:has(.resume-sheet--atelier),
+    body:has(.resume-sheet--atelier) {
+      background: #fbf8f3;
+    }
+  }
+
+  body .resume-sheet.resume-sheet--atelier {
+    padding: 0 2.5rem 1rem;
+    color: var(--atelier-ink);
+    background: var(--atelier-bg);
+    font-family: var(--atelier-serif);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-variant-numeric: oldstyle-nums;
+  }
+
+  /* Le thème pose une police sur `*` : rien n'hérite, on la remplace partout ici. */
+  .resume-sheet--atelier *,
+  .resume-motivation * {
+    font-family: var(--atelier-sans);
+  }
+
+  /* ——— Étiquettes : petites capitales, bronze ——— */
+  .resume-sheet--atelier .resume-diagram-atelier__promesse,
+  .resume-sheet--atelier .resume-diagram-atelier__eviter > span,
+  .resume-sheet--atelier .resume-why__label,
+  .resume-sheet--atelier .experience-company,
+  .resume-sheet--atelier .focus .card > b.name > span,
+  .resume-sheet--atelier .focus .card > span:last-child,
+  .resume-sheet--atelier .clients strong,
+  .resume-sheet--atelier .resume-positions-table th,
+  .resume-motivation .letter-masthead__role,
+  .resume-motivation .letter-body h3 {
+    font-family: var(--atelier-sans) !important;
+    font-size: 0.66rem !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    color: var(--atelier-bronze) !important;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* ——— En-tête : papier à lettres ——— */
+  body .resume-sheet.resume-sheet--atelier > .header {
+    display: block;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--atelier-ink);
+  }
+  .resume-sheet.resume-sheet--atelier > .header > .subtitle { display: none; }
+  body .resume-sheet.resume-sheet--atelier > .header > .header-main {
+    position: relative;
+    padding: 2.75rem 0 1.4rem;
+    border-bottom: 1px solid var(--atelier-line);
+  }
+  .resume-sheet.resume-sheet--atelier > .header > .header-main::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    border-bottom: 2px solid var(--atelier-champagne);
+  }
+  .resume-sheet.resume-sheet--atelier > .header h1 br { display: none; }
+  body .resume-sheet.resume-sheet--atelier > .header h1 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--atelier-serif);
+    font-size: 2.85rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.05;
+    color: var(--atelier-velvet);
+  }
+  body .resume-sheet.resume-sheet--atelier > .header h1 small {
+    display: block;
+    margin-top: 0.9rem;
+    font-family: var(--atelier-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--atelier-bronze);
+  }
+  body .resume-sheet.resume-sheet--atelier > .header .profile,
+  body .resume-sheet.resume-sheet--atelier > .header .profile:not(.profile--limited) {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    max-width: 40em;
+    margin: 1.1rem 0 0.9rem;
+    font-family: var(--atelier-serif);
+    font-size: 1.06rem;
+    line-height: 1.6;
+    color: var(--atelier-ink);
+  }
+  body .resume-sheet.resume-sheet--atelier > .header .profile p {
+    display: block;
+    margin: 0;
+  }
+  .resume-sheet--atelier > .header .profile * {
+    font-family: var(--atelier-serif);
+  }
+  body .resume-sheet.resume-sheet--atelier > .header address,
+  body .resume-sheet.resume-sheet--atelier > .header address * {
+    font-family: var(--atelier-sans);
+    font-size: 0.8rem;
+    font-style: normal;
+    color: var(--atelier-muted);
+  }
+  /* Icônes de contact : ton sur ton, sans le bleu LinkedIn */
+  .resume-sheet--atelier > .header address *::before,
+  .resume-motivation .letter-masthead__contact *::before {
+    filter: grayscale(1) opacity(0.65);
+    transform: scale(0.85);
+  }
+
+  /* ——— Sections ——— */
+  body .resume-sheet.resume-sheet--atelier > main {
+    display: block;
+    padding: 0;
+  }
+  body .resume-sheet.resume-sheet--atelier > main > .section {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > h2 {
+    position: relative;
+    margin: 2.6rem 0 1.4rem !important;
+    padding: 0 0 0.5rem;
+    font-family: var(--atelier-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--atelier-velvet);
+    border-bottom: 0;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section:first-child > h2 {
+    margin-top: 1rem !important;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > h2::after {
+    content: "";
+    left: 0;
+    bottom: -1px;
+    width: 2rem;
+    height: 0;
+    background: none;
+    border-bottom: 2px solid var(--atelier-champagne);
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > .subsection {
+    display: block;
+    padding: 0;
+  }
+  .resume-sheet--atelier .subsection > .text > ul {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 1.1rem;
+  }
+  .resume-sheet--atelier .subsection > .text > ul > li {
+    margin: 0.2rem 0;
+    line-height: 1.5;
+  }
+  .resume-sheet--atelier .subsection > .text > ul > li::marker {
+    content: "–  ";
+    color: var(--atelier-champagne);
+  }
+  .resume-sheet--atelier strong,
+  .resume-sheet--atelier b {
+    font-weight: 600;
+  }
+
+  /* ——— Frise de l'atelier ——— */
+  .resume-sheet--atelier .resume-diagram-atelier {
+    margin: 0 0 2.2rem;
+    padding: 0;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__reperes {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    margin: 0 0 2.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__reperes > li {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0.1rem 1.1rem;
+    border-left: 1px solid var(--atelier-line);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__reperes > li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__reperes strong {
+    display: block;
+    font-family: var(--atelier-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+    color: var(--atelier-velvet);
+    font-variant-numeric: lining-nums;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__reperes span {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--atelier-sans);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--atelier-muted);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__title {
+    margin: 0;
+    font-family: var(--atelier-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--atelier-velvet);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__promesse {
+    margin: 0.45rem 0 1.8rem;
+    text-align: center;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__etapes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: atelier-etape;
+  }
+  /* Le fil qui relie les cinq temps */
+  .resume-sheet--atelier .resume-diagram-atelier__etapes::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 10%;
+    right: 10%;
+    border-top: 1px solid var(--atelier-champagne);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__etape {
+    position: relative;
+    margin: 0;
+    text-align: center;
+    counter-increment: atelier-etape;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__icone {
+    display: block;
+    box-sizing: content-box;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto;
+    padding: 0 8px;
+    background: var(--atelier-bg);
+    color: var(--atelier-velvet);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__verbe {
+    display: block;
+    font-family: var(--atelier-serif);
+    font-size: 1.12rem;
+    line-height: 1.3;
+    color: var(--atelier-velvet);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__verbe::before {
+    content: counter(atelier-etape, upper-roman);
+    display: block;
+    margin: 0.55rem 0 0.1rem;
+    font-family: var(--atelier-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--atelier-bronze);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__etape ul {
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__etape li {
+    margin: 0;
+    font-family: var(--atelier-sans);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--atelier-muted);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier li { list-style: none; }
+  .resume-sheet--atelier .resume-diagram-atelier li::marker { content: none; }
+  .resume-sheet--atelier .resume-diagram-atelier__boucle {
+    margin: 1.1rem 0 0;
+    font-style: italic;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--atelier-muted);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__eviter {
+    margin: 1.3rem auto 0;
+    padding-top: 0.9rem;
+    max-width: 44rem;
+    border-top: 1px solid var(--atelier-line);
+    font-family: var(--atelier-sans);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--atelier-muted);
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__eviter > span {
+    margin-right: 0.7em;
+  }
+  .resume-sheet--atelier .resume-diagram-atelier__legende {
+    margin: 0.8rem 0 0;
+    font-style: italic;
+    text-align: center;
+    color: var(--atelier-muted);
+  }
+
+  /* ——— Ma manière : citation, trois principes, savoir-faire ——— */
+  .resume-sheet--atelier .resume-why__quote {
+    max-width: 32em;
+    text-wrap: balance;
+    margin: 0.4rem auto 2rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: var(--atelier-serif);
+    font-size: 1.38rem !important;
+    font-style: italic;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    text-align: center;
+    color: var(--atelier-velvet) !important;
+  }
+  .resume-sheet--atelier .resume-why__quote::before { content: "« "; color: var(--atelier-champagne); }
+  .resume-sheet--atelier .resume-why__quote::after { content: " »"; color: var(--atelier-champagne); }
+  body .resume-sheet.resume-sheet--atelier .resume-why__principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .resume-sheet--atelier .resume-why__principle {
+    padding: 0 1.2rem !important;
+    background: none !important;
+    border: 0 !important;
+    border-left: 1px solid var(--atelier-line) !important;
+    border-radius: 0;
+  }
+  .resume-sheet--atelier .resume-why__principle:first-child {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+  .resume-sheet--atelier .resume-why__title {
+    margin-bottom: 0.4em !important;
+    font-family: var(--atelier-serif);
+    font-size: 1.04rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.3 !important;
+    text-transform: none !important;
+    color: var(--atelier-velvet) !important;
+  }
+  .resume-sheet--atelier .resume-why__principle > div:last-child {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+  .resume-sheet--atelier .resume-why__label {
+    display: block;
+    margin: 1.8rem 0 0.35rem;
+  }
+  .resume-sheet--atelier .resume-why__pill {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: 1rem;
+  }
+  /* Le point suit l'élément qu'il clôt : il ne commence jamais une ligne */
+  .resume-sheet--atelier .resume-why__pill:not(:last-child)::after {
+    content: "\00a0·";
+    margin-right: 0.3em;
+    color: var(--atelier-champagne);
+  }
+  .resume-sheet--atelier .resume-why__pill--soon {
+    font-style: italic;
+  }
+  .resume-sheet--atelier .resume-why__label + .resume-why__pill--soon { margin-left: 0 !important; }
+  .resume-sheet--atelier .resume-why__principles + p,
+  .resume-sheet--atelier .resume-why__principles ~ p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* ——— Réalisations : sans cadre, un filet au-dessus ——— */
+  body .resume-sheet.resume-sheet--atelier > main > .section .focus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem 1.8rem;
+  }
+  body .resume-sheet.resume-sheet--atelier .focus div.card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--atelier-line);
+    border-radius: 0;
+    box-shadow: none !important;
+  }
+  body .resume-sheet.resume-sheet--atelier .focus div.card > * {
+    padding: 0;
+    border: 0 !important;
+  }
+  body .resume-sheet.resume-sheet--atelier .focus div.card > b.name {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.3rem;
+    background: none;
+    font-family: var(--atelier-serif);
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--atelier-velvet);
+  }
+  body .resume-sheet.resume-sheet--atelier .focus div.card > span {
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .resume-sheet--atelier .focus .card p { margin: 0; }
+  body .resume-sheet.resume-sheet--atelier .focus div.card > span:last-child {
+    margin-top: 0.6rem;
+    color: var(--atelier-muted) !important;
+  }
+
+  /* ——— Expériences et formation : dates en marge ——— */
+  body .resume-sheet.resume-sheet--atelier main > .section.section--experience > .subsection--experience,
+  body .resume-sheet.resume-sheet--atelier main > .section.section--education > .subsection {
+    position: relative;
+    margin: 0 !important;
+    padding: 1.05rem 0 1.15rem 7.25rem;
+    border-top: 1px solid var(--atelier-line);
+    font-size: 0.95rem;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > .subsection:first-of-type {
+    border-top: 0;
+    padding-top: 0.2rem;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > .subsection > header.experience-head {
+    position: relative;
+    display: block;
+    margin: 0 0 0.35rem;
+  }
+  body .resume-sheet.resume-sheet--atelier main > .section > .subsection > header.experience-head > h3 {
+    margin: 0;
+    font-family: var(--atelier-serif);
+    font-size: 1.12rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--atelier-velvet);
+  }
+  .resume-sheet--atelier .experience-sep { display: none; }
+  body .resume-sheet.resume-sheet--atelier .experience-company {
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .resume-sheet--atelier .experience-company em { font-style: normal; }
+  body .resume-sheet.resume-sheet--atelier main > .section > .subsection .date {
+    position: absolute;
+    left: -7.25rem;
+    top: 0.2rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--atelier-serif);
+    font-size: 0.98rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--atelier-velvet);
+    font-variant-numeric: oldstyle-nums;
+  }
+  .resume-sheet--atelier .clients {
+    margin: 0.55rem 0 0;
+    font-size: 0.88rem;
+    color: var(--atelier-muted);
+  }
+  .resume-sheet--atelier .clients strong { margin-right: 0.5em; }
+
+  /* Tableau des postes antérieurs : filets seuls */
+  body .resume-sheet.resume-sheet--atelier table.resume-positions-table {
+    margin-top: 0.5rem;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+  }
+  .resume-sheet--atelier .resume-positions-table thead tr {
+    border-bottom: 1px solid var(--atelier-champagne) !important;
+  }
+  .resume-sheet--atelier .resume-positions-table tbody tr {
+    border-bottom: 1px solid var(--atelier-line) !important;
+  }
+  .resume-sheet--atelier .resume-positions-table tbody tr:last-child { border-bottom: 0 !important; }
+  .resume-sheet--atelier .resume-positions-table th { padding: 0 0.9rem 0.4rem 0 !important; }
+  body .resume-sheet.resume-sheet--atelier .resume-positions-table td {
+    padding: 0.55rem 0.9rem 0.55rem 0 !important;
+    font-size: 1em !important;
+    vertical-align: top;
+  }
+  .resume-sheet--atelier .resume-positions-table td:first-child {
+    font-weight: 400 !important;
+    color: var(--atelier-velvet);
+  }
+  .resume-sheet--atelier .resume-positions-table td:nth-child(2) { width: 30%; }
+
+  /* Version courte : parcours et formation en ligne */
+  .resume-sheet--atelier .experience-one-page-inline,
+  .resume-sheet--atelier .education-compact {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--atelier-muted);
+  }
+
+  /* Version courte : la frise sans ses légendes, des entrées resserrées */
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__title,
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__promesse,
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__etape ul,
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__boucle,
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__eviter {
+    display: none;
+  }
+  /* Version courte : le titre de la première section reste pour les lecteurs d'écran */
+  .resume-sheet--atelier.resume-sheet--one-page main > .section:first-child > h2 {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .resume-sheet--atelier .experience-one-page-inline strong,
+  .resume-sheet--atelier .education-compact strong {
+    font-family: var(--atelier-sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--atelier-bronze);
+  }
+  .resume-sheet--atelier .experience-one-page-inline {
+    border-top-color: var(--atelier-line);
+  }
+  body .resume-sheet.resume-sheet--atelier.resume-sheet--one-page .section--experience {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  body .resume-sheet.resume-sheet--atelier.resume-sheet--one-page main > .section.section--experience > .subsection--experience {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier { margin-bottom: 0.4rem; }
+
+  /* ——— Lettre : même papier, même voix ——— */
+  .resume-motivation .letter-sheet {
+    padding: 3rem 3.25rem 3.25rem;
+    background: var(--atelier-paper);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--atelier-serif);
+    color: var(--atelier-ink);
+  }
+  .resume-motivation .letter-sheet__accent { display: none; }
+  .resume-motivation .letter-sheet__title {
+    font-family: var(--atelier-sans);
+    color: var(--atelier-bronze);
+  }
+  .resume-motivation .letter-masthead {
+    position: relative;
+    align-items: flex-end;
+    margin-bottom: 2.4rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--atelier-line);
+  }
+  .resume-motivation .letter-masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    border-bottom: 2px solid var(--atelier-champagne);
+  }
+  .resume-motivation .letter-masthead__name {
+    font-family: var(--atelier-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    text-transform: none;
+    line-height: 1.1;
+    color: var(--atelier-velvet);
+  }
+  .resume-motivation .letter-masthead__role { margin-top: 0.6rem !important; }
+  .resume-motivation .letter-masthead__contact,
+  .resume-motivation .letter-masthead__contact * {
+    font-family: var(--atelier-sans);
+    font-size: 0.8rem;
+    color: var(--atelier-muted);
+  }
+  .resume-motivation .letter-body {
+    max-width: 36em;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: var(--atelier-ink);
+  }
+  .resume-motivation .letter-body,
+  .resume-motivation .letter-body * {
+    font-family: var(--atelier-serif);
+  }
+  .resume-motivation .letter-body h3 {
+    margin: 1.7em 0 0.5em;
+  }
+  .resume-motivation .letter-body h3:first-child { margin-top: 0; }
+
+  /* ——— Petits écrans ——— */
+  @media screen and (max-width: 44rem) {
+    body .resume-sheet.resume-sheet--atelier { padding: 0 1rem 1rem; }
+    body .resume-sheet.resume-sheet--atelier > .header h1 { font-size: 2.2rem; }
+    .resume-sheet--atelier .resume-diagram-atelier__reperes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 0;
+    }
+    .resume-sheet--atelier .resume-diagram-atelier__reperes > li:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .resume-sheet--atelier .resume-diagram-atelier__reperes strong { white-space: normal; }
+    .resume-sheet--atelier .resume-diagram-atelier__etapes {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1rem;
+    }
+    .resume-sheet--atelier .resume-diagram-atelier__etapes::before { display: none; }
+    body .resume-sheet.resume-sheet--atelier .resume-why__principles,
+    body .resume-sheet.resume-sheet--atelier > main > .section .focus {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    .resume-sheet--atelier .resume-why__principle {
+      padding: 0 !important;
+      border-left: 0 !important;
+    }
+    body .resume-sheet.resume-sheet--atelier main > .section.section--experience > .subsection--experience,
+    body .resume-sheet.resume-sheet--atelier main > .section.section--education > .subsection {
+      padding-left: 0;
+    }
+    body .resume-sheet.resume-sheet--atelier main > .section > .subsection .date {
+      position: static;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .resume-motivation .letter-sheet { padding: 1.75rem 1.25rem; }
+  }
+
+  /* ——— Impression : page blanche, marges de livre ——— */
+  @media print {
+    /* Marges portées par le contenu, répétées sur chaque page (box-decoration-break: clone) :
+       le rendu ne dépend plus du réglage « Marges » de la boîte d'impression (Aucune / Par défaut). */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @page :first {
+      margin: 0;
+    }
+    .resume-sheet.resume-sheet--atelier,
+    .resume-motivation {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .resume-sheet--atelier,
+    .resume-motivation {
+      --atelier-bg: #fff;
+    }
+    body .resume-sheet.resume-sheet--atelier {
+      margin: 0;
+      padding: 14mm 16mm;
+      background: #fff;
+      font-size: 10pt;
+    }
+    body .resume-sheet.resume-sheet--atelier > .header > .header-main {
+      padding-top: 0;
+    }
+    body .resume-sheet.resume-sheet--atelier > .header h1 {
+      font-size: 26pt;
+    }
+    body .resume-sheet.resume-sheet--atelier > .header {
+      margin-bottom: 1.2rem;
+    }
+    body .resume-sheet.resume-sheet--atelier > .header > .header-main {
+      padding-bottom: 1rem;
+    }
+    body .resume-sheet.resume-sheet--atelier main > .section > h2 {
+      margin: 1.5rem 0 0.9rem !important;
+      font-size: 15pt;
+      break-after: avoid;
+    }
+    body .resume-sheet.resume-sheet--atelier main > .section:first-child > h2 {
+      margin-top: 0.4rem !important;
+    }
+    .resume-sheet--atelier .resume-diagram-atelier__reperes { margin-bottom: 1.4rem; }
+    .resume-sheet--atelier .resume-diagram-atelier__promesse { margin-bottom: 1.1rem; }
+    .resume-sheet--atelier .resume-diagram-atelier__icone { width: 46px; height: 46px; }
+    .resume-sheet--atelier .resume-diagram-atelier__etapes::before { top: 23px; }
+    .resume-sheet--atelier .resume-diagram-atelier__boucle { margin-top: 0.7rem; }
+    .resume-sheet--atelier .resume-diagram-atelier__eviter { margin-top: 0.9rem; padding-top: 0.7rem; }
+    .resume-sheet--atelier .resume-why__quote { margin: 0 auto 1.1rem !important; font-size: 14pt !important; }
+    .resume-sheet--atelier .resume-why__label { margin-top: 1.2rem; }
+    body .resume-sheet.resume-sheet--atelier > main > .section .focus { gap: 1.1rem 1.6rem; }
+    body .resume-sheet.resume-sheet--atelier main > .section.section--experience > .subsection--experience,
+    body .resume-sheet.resume-sheet--atelier main > .section.section--education > .subsection {
+      padding-top: 0.8rem;
+      padding-bottom: 0.85rem;
+    }
+    .resume-sheet--atelier .resume-diagram-atelier { margin-bottom: 1rem; }
+    .resume-sheet--atelier .subsection > .text > ul > li { margin: 0.1rem 0; line-height: 1.45; }
+    body .resume-sheet.resume-sheet--atelier .resume-positions-table td { padding: 0.4rem 0.9rem 0.4rem 0 !important; }
+    body .resume-sheet.resume-sheet--atelier main > .section.section--experience > .subsection--experience,
+    body .resume-sheet.resume-sheet--atelier main > .section.section--education > .subsection {
+      padding-top: 0.7rem;
+      padding-bottom: 0.7rem;
+    }
+    .resume-sheet--atelier .resume-diagram-atelier,
+    .resume-sheet--atelier .resume-why__principles,
+    .resume-sheet--atelier .resume-why__principles ~ p,
+    .resume-sheet--atelier .focus .card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .resume-sheet--atelier .section--page-break {
+      break-before: page;
+    }
+    body .resume-sheet.resume-sheet--atelier.resume-sheet--one-page {
+      font-size: 9.5pt;
+    }
+    body .resume-sheet.resume-sheet--atelier.resume-sheet--one-page main > .section > h2 {
+      margin: 1rem 0 0.6rem !important;
+    }
+    .resume-sheet--atelier.resume-sheet--one-page .resume-diagram-atelier__reperes { margin-bottom: 1rem; }
+    body .resume-motivation {
+      margin: 0;
+      padding: 18mm 20mm 16mm !important;
+    }
+    .resume-motivation.resume-motivation--centered,
+    .resume-motivation--centered .letter-sheet {
+      min-height: 0 !important;
+    }
+    .resume-motivation .letter-sheet {
+      padding: 0;
+      background: #fff;
+    }
+    .resume-motivation .letter-body {
+      max-width: none;
+      font-size: 11pt;
+    }
+  }
+</style>

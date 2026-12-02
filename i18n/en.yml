@@ -63,3 +63,10 @@ print-action-separate:
 print-separate-hint: "File name follows the page title (CV code moves between detailed profile and summary):"
 print-missing-sheet: Not available for this bundle
 print-title-bundle: bundle
+resume-clients: "Clients:"
+resume-education: "Education:"
+resume-earlier-roles: "Earlier roles:"
+resume-positions-period: Period
+resume-positions-role: Organisation · role
+resume-positions-markers: Highlights
+resume-avoid: What I avoid

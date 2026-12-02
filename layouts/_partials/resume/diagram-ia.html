@@ -146,14 +146,14 @@
 
     <div class="resume-diagram-ia__title">{{ $d.titre }}</div>
 
-    <div class="resume-diagram-ia__eyebrow">Ce que je vise</div>
+    <div class="resume-diagram-ia__eyebrow">{{ $d.viseLabel | default "Ce que je vise" }}</div>
     <div class="resume-diagram-ia__pills">
       {{- range $d.vise }}
       <span class="resume-diagram-ia__pill">{{ . }}</span>
       {{- end }}
     </div>
 
-    <div class="resume-diagram-ia__eyebrow">Comment je travaille avec l'IA</div>
+    <div class="resume-diagram-ia__eyebrow">{{ $d.etapesLabel | default "Comment je travaille avec l'IA" }}</div>
     <div class="resume-diagram-ia__steps">
       {{- range $i, $e := $d.etapes }}
       {{- if $i }}<div class="resume-diagram-ia__arrow" aria-hidden="true">→</div>{{ end }}
