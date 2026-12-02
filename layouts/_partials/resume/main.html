@@ -1809,5 +1809,6 @@
         }
       }
     </style>
+    {{- if eq ($page.Params.resume.design | default "") "atelier" }}{{ partial "resume/design-atelier.html" . }}{{ end }}
   </body>
 </html>

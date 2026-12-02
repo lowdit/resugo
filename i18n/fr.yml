@@ -63,3 +63,10 @@ print-action-separate:
 print-separate-hint: "Nom de fichier = titre de la page (le code CV change de place entre parcours détaillé et synthèse) :"
 print-missing-sheet: Non disponible pour ce dossier
 print-title-bundle: dossier
+resume-clients: "Clients :"
+resume-education: "Formation :"
+resume-earlier-roles: "Parcours antérieur :"
+resume-positions-period: Période
+resume-positions-role: Organisation · rôle
+resume-positions-markers: Repères
+resume-avoid: Ce que j’évite
