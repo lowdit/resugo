@@ -2,6 +2,10 @@
   [module.hugoVersion]
     extended = true
     min = "0.128.0"
+  # Le module marche seul (C1) : il importe lui-même le kit (favicons,
+  # métadonnées sociales, typographie, coque). Un site ne déclare que resugo.
+  [[module.imports]]
+    path = "github.com/lowdit/lowdit-kit"
 
 [markup.goldmark.renderer]
   unsafe = true

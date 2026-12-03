@@ -9,6 +9,21 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **resugo importe lui-même le kit** (`config.toml`, `module.imports`) : un
+  site ne déclare que resugo.
+  Où : `theme = ["github.com/lowdit/resugo", "github.com/lowdit/lowdit-kit"]`.
+  Migrer : `theme = "github.com/lowdit/resugo"` (l'ancienne liste marche
+  encore, redondante).
+- **Copies du kit retirées** : `lowdit/favicon.html`, `lowdit/social-meta.html`
+  (copies temporaires pour le blog, qui reçoit désormais le kit) ;
+  `content.html` remplacé par `lowdit/typo-fr.html` du kit (mêmes règles
+  actives ; les deux règles inertes en moins). Rendu des CV inchangé (seuls
+  des blancs disparaissent du HTML).
+  Où : un site qui appelait `partial "content.html"` de resugo.
+  Migrer : `partial "lowdit/typo-fr.html" .Content`.
+- **Accent de module retiré** (D7) : `views/cv-vitrine.css` lit
+  `--lowdit-color-accent` au lieu de `--lowdit-accent-sligo` (accent d'un
+  autre module ; même violet avec la marque par défaut).
 - **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible
   `.lowdit--model-<feuille>` (posée par le kit) au lieu de `.lowdit--view-<feuille>`.
   Où : CSS d'un site qui ciblait `.lowdit--view-*`. Migrer : renommer à l'identique.
@@ -33,6 +48,10 @@ reçoivent les sites qui suivent `main`. Politique :
   Migrer : remplacer `minigo-` par `lowdit-` dans les sélecteurs du site.
 - **Retiré** : `layouts/_default/baseof.html`, gabarit Overgo déjà masqué partout
   (minigo ou higo passent devant). La coque vient du gabarit de base de `lowdit-kit`.
+
+### Retiré
+
+- `exampleSite/go.sum` suivi et `require` figés de `exampleSite/go.mod`.
 
 ### Ajouté
 

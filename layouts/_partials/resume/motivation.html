@@ -39,7 +39,7 @@
     {{- end }}
     <div class="letter-body">
       {{- $content := . | markdownify -}}
-      {{ partialCached "content.html" $content $content }}
+      {{ partialCached "lowdit/typo-fr.html" $content $content }}
     </div>
   </article>
 </div>
