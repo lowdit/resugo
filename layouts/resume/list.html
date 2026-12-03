@@ -19,7 +19,7 @@
   </section>
   <section>
     {{ $.Scratch.Set "menu" slice }}
-    {{ with .Content }}{{ partial "content.html" . . }}{{- end }}
+    {{ with .Content }}{{ partial "lowdit/typo-fr.html" . }}{{- end }}
 
     {{ $range2 := cond (ne (len .Sections) 0) .RegularPages .Sections }}
     {{ with $range2 }}

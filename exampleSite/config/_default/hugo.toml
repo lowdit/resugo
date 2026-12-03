@@ -4,7 +4,7 @@ defaultContentLanguage = "fr"
 
 # Modules résolus sur les dépôts locaux par bin/hugo.work (aussi pour hugo server).
 # La prod (config/production) garde les versions épinglées par go.mod.
-theme = ["github.com/lowdit/resugo", "github.com/lowdit/lowdit-kit"]
+theme = "github.com/lowdit/resugo"
 
 [params.lowdit]
   logo = "logos/resugo.png"

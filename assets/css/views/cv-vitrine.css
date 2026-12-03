@@ -7,12 +7,12 @@
   background: linear-gradient(
     135deg,
     var(--lowdit-color-surface) 0%,
-    color-mix(in srgb, var(--lowdit-accent-sligo) 12%, var(--lowdit-color-background)) 100%
+    color-mix(in srgb, var(--lowdit-color-accent) 12%, var(--lowdit-color-background)) 100%
   );
 }
 
 .lowdit--model-cv-vitrine .lowdit-page-bg::before {
-  background: color-mix(in srgb, var(--lowdit-accent-sligo) 22%, transparent);
+  background: color-mix(in srgb, var(--lowdit-color-accent) 22%, transparent);
   opacity: 0.1;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .lowdit--model-cv-vitrine .lowdit-hero__eyebrow {
-  color: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-accent);
 }
 
 .lowdit--model-cv-vitrine .catalog-grid {
@@ -65,7 +65,7 @@
 
 .lowdit--model-cv-vitrine .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
-  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 30%, var(--lowdit-color-line));
+  border-color: color-mix(in srgb, var(--lowdit-color-accent) 30%, var(--lowdit-color-line));
 }
 
 .lowdit--model-cv-vitrine .catalog-card__visual {
