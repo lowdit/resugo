@@ -1,20 +1,20 @@
 {{- /* Tableau « Postes et repères » rendu depuis une liste de textes.
        Données attendues : period, organisation, role, markers. */ -}}
 {{- $items := . -}}
-<table class="resume-positions-table" style="width:100%;border-collapse:collapse;font-size:0.88em;line-height:1.42">
+<table class="resume-positions-table">
   <thead>
-    <tr style="text-align:left;border-bottom:2px solid #2b4c7e">
-      <th style="padding:6px 8px">{{ i18n "resume-positions-period" }}</th>
-      <th style="padding:6px 8px">{{ i18n "resume-positions-role" }}</th>
-      <th style="padding:6px 8px">{{ i18n "resume-positions-markers" }}</th>
+    <tr>
+      <th>{{ i18n "resume-positions-period" }}</th>
+      <th>{{ i18n "resume-positions-role" }}</th>
+      <th>{{ i18n "resume-positions-markers" }}</th>
     </tr>
   </thead>
   <tbody>
     {{- range $i, $p := $items }}
-    <tr{{ if lt (add $i 1) (len $items) }} style="border-bottom:1px solid #e6dccf"{{ end }}>
-      <td style="padding:6px 8px;white-space:nowrap;font-weight:600">{{ $p.period }}</td>
-      <td style="padding:6px 8px">{{ with $p.organisation }}{{ . }}{{ with $p.role }} · {{ . }}{{ end }}{{ else }}{{ $p.role }}{{ end }}</td>
-      <td style="padding:6px 8px">{{ $p.markers }}</td>
+    <tr>
+      <td>{{ $p.period }}</td>
+      <td>{{ with $p.organisation }}{{ . }}{{ with $p.role }} · {{ . }}{{ end }}{{ else }}{{ $p.role }}{{ end }}</td>
+      <td>{{ $p.markers }}</td>
     </tr>
     {{- end }}
   </tbody>

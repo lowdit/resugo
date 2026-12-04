@@ -11,8 +11,8 @@
   `catalog/card-visual.html` et `catalog/styles.html`, livrés uniquement par
   Minigo. Elle est désormais autonome : `resume/gallery-art.html`,
   `resume/gallery-card.html`, `resume/gallery-list.html` et
-  `assets/css/components/resume-gallery.css` (inliné par
-  `resume/gallery-styles.html`).
+  `assets/css/components/resume-gallery.css` (feuille déclarée dans
+  `data/lowdit/modules/resugo.yaml`).
 - [x] Clé i18n `resume-gallery-heading` absente : ajoutée en FR et EN.
 - [x] Les shortcodes `diagramme-ia` et `frise-competences` vivaient dans le site
   `bertrandkeller.github.io` alors qu'ils ne font qu'appeler les partials
