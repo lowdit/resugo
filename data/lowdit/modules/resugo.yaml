@@ -8,3 +8,24 @@ modeles:
   cv:
     accueil: home/cv.html
     feuille: views/cv-vitrine
+
+# Feuilles hors de la coque (docs/CSS.md, « Feuilles de page » et « Documents
+# autonomes »). Aucun gabarit du module ne pose <link> ni <style> (F5).
+feuilles:
+  # CV imprimable : document autonome (layouts/_partials/resume/main.html).
+  # Ordre = cascade : diagramme, feuille du CV, puis variante « atelier ».
+  - feuille: components/resume-diagram-ia
+    document: resugo/cv
+  - feuille: print/cv
+    document: resugo/cv
+  - feuille: print/atelier                   # variante resume.design: atelier
+    document: resugo/cv
+    quand: { params: { resume.design: atelier } }
+  # Galerie des CV : accueil du modèle `cv` et liste de la section resume.
+  - feuille: components/resume-gallery
+    quand: { accueil: true }
+  - feuille: components/resume-gallery
+    quand: { sections: [resume] }
+  # Diagramme IA posé par le shortcode `diagramme-ia` dans une page de la coque.
+  - feuille: components/resume-diagram-ia
+    quand: { contenu: resume-diagram-ia }

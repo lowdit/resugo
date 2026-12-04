@@ -4,7 +4,7 @@
 {{ $classic := eq ($resume.layout | default "") "classic" }}
 {{ $summary := $resume.summary }}
 {{ if and $onePage $resume.summaryShort }}{{ $summary = $resume.summaryShort }}{{ end }}
-<div class="resume-sheet{{ if $onePage }} resume-sheet--one-page{{ else }} resume-sheet--full{{ end }}{{ if $classic }} resume-sheet--classic{{ end }}{{ if eq ($resume.design | default "") "atelier" }} resume-sheet--atelier{{ end }}">
+<div {{ if not $onePage }}hidden {{ end }}class="resume-sheet{{ if $onePage }} resume-sheet--one-page{{ else }} resume-sheet--full{{ end }}{{ if $classic }} resume-sheet--classic{{ end }}{{ if eq ($resume.design | default "") "atelier" }} resume-sheet--atelier{{ end }}">
   <header class="header">
     <div class="subtitle" aria-hidden="true"{{ if $classic }} hidden{{ end }}></div>
     <div class="header-main">

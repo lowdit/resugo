@@ -9,6 +9,28 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Plus de `<style>` dans les gabarits : feuilles déclarées** (F5 : 4 → 0).
+  Quoi : le CSS du CV imprimable, de la variante « atelier », du diagramme IA
+  et de la galerie passe en fichiers `assets/css/` déclarés dans
+  `data/lowdit/modules/resugo.yaml` (documents autonomes `resugo/cv`, feuilles
+  de page pour la galerie et le shortcode). Le CV appelle
+  `lowdit/document-feuilles` dans son `<head>`.
+  Où : un site qui appelait les partials retirés `resume/gallery-styles.html`
+  ou `resume/design-atelier.html`, ou qui ciblait le `<style>` en fin de page
+  (le CSS est maintenant dans `<head>`, en liens `css/print/cv`,
+  `css/print/atelier`, `css/components/resume-diagram-ia`).
+  Migrer : retirer l'appel ; la feuille est servie par la déclaration.
+- **Plus aucun `!important`** (89 → 0). Le CV de base garde son rendu ; les
+  styles posés en attribut `style` dans `resume/why.html` et
+  `resume/positions.html` (qui forçaient l'`!important` de « atelier ») sont
+  des classes (`resume-why__*`, `resume-positions-table`) dans `print/cv.css`,
+  et « atelier » gagne par sélecteurs plus précis.
+  Où : un site qui surchargeait ces blocs par l'attribut `style` (il cible
+  maintenant des classes) ; un CV qui combine `layout: classic` et
+  `design: atelier` à l'impression : la police d'« atelier » l'emporte
+  désormais sur celle de « classic » (avant : `!important` de « classic »).
+  Migrer : rien pour un CV qui n'utilise qu'une des deux variantes.
+
 - **resugo importe lui-même le kit** (`config.toml`, `module.imports`) : un
   site ne déclare que resugo.
   Où : `theme = ["github.com/lowdit/resugo", "github.com/lowdit/lowdit-kit"]`.
@@ -68,6 +90,8 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- Ombre des cartes `focus` : réglée à l'écran seulement (`@media screen`)
+  au lieu d'être annulée à l'impression par un `!important`. Rendu inchangé.
 - `cv-vitrine.css` lit les rôles du kit (`--lowdit-color-*`) au lieu de la palette
   Lowdit : une marque déclinée s'y applique. Même rendu pour Lowdit.
 
