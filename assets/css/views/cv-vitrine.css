@@ -1,4 +1,8 @@
-/* Vue cv-vitrine — Resugo : recrutement, retenue, profils lisibles */
+/* Vue cv-vitrine — Resugo : recrutement, retenue, profils lisibles.
+   R2 (décision humaine du 2026-12-08) : le rendu actuel est gardé. Retirées : le padding du
+   hero, la largeur max (24ch) du titre et la couleur d'accent du sur-titre, que la coque du
+   kit (même spécificité, feuille plus tardive) battait déjà en rendu par défaut. Un bandeau
+   plus aéré ou un sur-titre d'accent : choix de marque, à rouvrir en R3. */
 .lowdit--model-cv-vitrine {
   --lowdit-main-max: var(--lowdit-content-full);
 }
@@ -32,7 +36,6 @@
 .lowdit--model-cv-vitrine .lowdit-hero {
   text-align: center;
   border: none;
-  padding: var(--lowdit-space-8) var(--lowdit-space-4) var(--lowdit-space-5);
 }
 
 .lowdit--model-cv-vitrine .lowdit-hero h1,
@@ -43,12 +46,7 @@
 
 .lowdit--model-cv-vitrine .lowdit-hero h1 {
   font-size: var(--lowdit-font-size-hero);
-  max-width: 24ch;
   letter-spacing: -0.02em;
-}
-
-.lowdit--model-cv-vitrine .lowdit-hero__eyebrow {
-  color: var(--lowdit-color-accent);
 }
 
 .lowdit--model-cv-vitrine .catalog-grid {
